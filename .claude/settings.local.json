@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__appsuite__tasks_board_get",
+      "mcp__appsuite__tasks_tasks_by_board",
+      "Bash(cd \"C:/Users/Paras/Desktop/work/pbt/pbt-backend-sls-ts\" && node \"C:/Users/Paras/Desktop/work/pbt/agent-autonomy/scripts/pr-list.mjs\" --base dev --repo backend)",
+      "Bash(printf \"serverless.yml\\\\n\" | node \"C:/Users/Paras/Desktop/work/pbt/agent-autonomy/scripts/check-sensitive-paths.mjs\" --config \"C:/Users/Paras/Desktop/work/pbt/agent-autonomy/sensitive-paths.backend.json\")",
+      "mcp__appsuite__tasks_task_create",
+      "mcp__appsuite__tasks_tasks_list",
+      "Bash(cd \"C:/Users/Paras/Desktop/work/pbt/pbt-backend-sls-ts\" && gh auth status 2>&1 | head -5)",
+      "Bash(git -C \"C:/Users/Paras/Desktop/work/pbt/pbt-backend-sls-ts\" status --short && git -C \"C:/Users/Paras/Desktop/work/pbt/pbt-backend-sls-ts\" fetch origin --quiet && git -C \"C:/Users/Paras/Desktop/work/pbt/pbt-backend-sls-ts\" ls-remote --heads origin \"agent/TSK-0413-*\" 2>/dev/null)",
+      "mcp__appsuite__tasks_task_comments",
+      "mcp__appsuite__tasks_task_get"
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "_comment": "Centralized App Suite board constants for the autonomous agent system. This is the SINGLE source of truth for board ids, status keys, and MCP tool names — the orchestration procedures (tickets/review/plan) read from here instead of hardcoding values. See agent-autonomy/BUILD-FROM-SCRATCH.md §1 + §11.",
+
+  "_status": "READY",
+
+  "board": "App Suite (MCP-connected task board)",
+
+  "mcp": {
+    "namespace": "mcp__appsuite",
+    "_note": "These tool names follow the BUILD-FROM-SCRATCH assumed shape. CONFIRM them against the actual App Suite MCP tools available in the harness that runs the agents (the names may differ — adjust suffixes). The agent should list available MCP tools and reconcile if a call 404s.",
+    "tools": {
+      "tasksList": "mcp__appsuite__tasks_tasks_list",
+      "taskGet": "mcp__appsuite__tasks_task_get",
+      "taskSetStatus": "mcp__appsuite__tasks_task_set_status",
+      "taskUpdate": "mcp__appsuite__tasks_task_update",
+      "taskCreate": "mcp__appsuite__tasks_task_create",
+      "commentAdd": "mcp__appsuite__tasks_comment_add",
+      "commentList": "mcp__appsuite__tasks_task_comments",
+      "commentEdit": "mcp__appsuite__tasks_comment_edit",
+      "commentDelete": "mcp__appsuite__tasks_comment_delete"
+    }
+  },
+
+  "projectId": "68e6069f8bf1865422e0229b",
+  "boardId": "6a351ed07ce278edee561862",
+
+  "statusKeys": {
+    "todo": "todo",
+    "inProgress": "in-progress",
+    "inReview": "in-review",
+    "blocked": "custom-1781868448961",
+    "done": "done"
+  },
+
+  "maxReworkRounds": 3,
+  "_maxReworkRounds_note": "Convergence cap. /review counts existing '🔁 Review requested changes:' comments on a task; if a rejection would be the Nth, it escalates to Blocked (human dispute) instead of bouncing back to To Do — preventing infinite reject↔rework ping-pong.",
+
+  "ticketRouting": {
+    "mechanism": "description-line",
+    "convention": "Repo: <name>",
+    "_note": "Every ticket declares its target repo via a 'Repo: frontend|admin|backend' line in the description. The 'name' must match a repos[].name in repos.json. Missing/unknown repo tag -> Worker sets the task Blocked and asks (RULE #0)."
+  }
+}

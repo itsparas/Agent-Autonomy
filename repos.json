@@ -1,0 +1,53 @@
+{
+  "_comment": "Per-repo registry for the multi-repo autonomous agent system (BUILD-FROM-SCRATCH §11). One ticket = one repo = one PR. Workers run every git/gate/gh command with cwd = <path>. Paths are relative to the workspace root (the folder that contains this agent-autonomy/ folder and all the repos).",
+
+  "workspaceRoot": "c:/Users/Paras/Desktop/work/pbt",
+
+  "repos": [
+    {
+      "name": "frontend",
+      "path": "new-ui",
+      "remote": "https://github.com/huntsmahon/new-ui.git",
+      "baseBranch": "dev",
+      "releaseBranch": "main",
+      "branchPrefix": "agent/",
+      "hostCli": "gh",
+      "packageManager": "yarn",
+      "dod": ["npx tsc --noEmit", "yarn lint:fix", "yarn format"],
+      "buildGate": "yarn build",
+      "mergeGate": "ci",
+      "mergeGateNote": "Vercel is connected to this repo and posts PR commit-status checks; reviewer requires ciState === SUCCESS before merging.",
+      "sensitivePaths": "agent-autonomy/sensitive-paths.frontend.json"
+    },
+    {
+      "name": "admin",
+      "path": "pbt-admin-panel-frontend",
+      "remote": "https://github.com/huntsmahon/pbt-admin-panel-frontend.git",
+      "baseBranch": "dev",
+      "releaseBranch": "main",
+      "branchPrefix": "agent/",
+      "hostCli": "gh",
+      "packageManager": "yarn",
+      "dod": ["npx tsc --noEmit", "yarn lint:fix"],
+      "buildGate": "yarn build",
+      "mergeGate": "dod",
+      "mergeGateNote": "No PR CI on this repo. Reviewer treats clean DoD gates (run by the Worker) + mergeable as the gate; ciState NONE is acceptable. Optional jest tests exist (yarn test) but are not a hard gate.",
+      "sensitivePaths": "agent-autonomy/sensitive-paths.admin.json"
+    },
+    {
+      "name": "backend",
+      "path": "pbt-backend-sls-ts",
+      "remote": "https://github.com/huntsmahon/pbt-backend-sls-ts.git",
+      "baseBranch": "dev",
+      "releaseBranch": "main",
+      "branchPrefix": "agent/",
+      "hostCli": "gh",
+      "packageManager": "yarn",
+      "dod": ["yarn build-types", "yarn lint", "yarn test"],
+      "buildGate": null,
+      "mergeGate": "dod",
+      "mergeGateNote": "CI workflows here are DEPLOY-on-push (dev/main/staging/pbt-connect), not PR checks. Reviewer treats clean DoD gates + mergeable as the gate; ciState NONE is acceptable. NEVER push to main/staging/pbt-connect — those auto-deploy.",
+      "sensitivePaths": "agent-autonomy/sensitive-paths.backend.json"
+    }
+  ]
+}

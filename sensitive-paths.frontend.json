@@ -1,0 +1,14 @@
+{
+  "_comment": "DO-NOT-TOUCH paths for the frontend repo (new-ui — Next.js 13 pages router, next-auth, Stripe). A PR whose diff matches any pattern is held for a human even on green CI. 're' is a JS regex matched against repo-relative paths (forward slashes). Tune as the repo evolves.",
+  "patterns": [
+    { "label": "Secrets / env",            "re": "(^|/)\\.env(\\..*)?$" },
+    { "label": "Next.js config",           "re": "^next\\.config\\.js$" },
+    { "label": "Edge middleware",          "re": "^src/middleware\\.ts$" },
+    { "label": "App config",               "re": "^src/config/" },
+    { "label": "Auth (NextAuth) API",      "re": "^src/pages/api/auth/" },
+    { "label": "Auth lib",                 "re": "^src/lib/auth" },
+    { "label": "Payments (Stripe)",        "re": "^src/(components|services|lib)/.*([Ss]tripe|[Pp]ayment)" },
+    { "label": "CI/CD workflows",          "re": "^\\.github/workflows/" },
+    { "label": "Dependency manifest/lock", "re": "^(package\\.json|yarn\\.lock)$" }
+  ]
+}
